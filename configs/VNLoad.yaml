@@ -1,0 +1,13 @@
+# VNLoad: 11 variables, hourly Vietnam electricity load + weather.
+dataset: VNLoad
+data_path: data/vn_load.csv
+seq_len: 720
+long_cycle: 168          # one week of hourly steps; day x week block uses K = long_cycle / period segments
+individual: false        # per-variable basis/forecast maps (TimeBase)
+p1: 0.4                 # DropEdge probability in CrossV (chosen on validation)
+p2: 0.6                 # DropNeuron probability in CrossV (chosen on validation)
+# Only S <= 336: the series (5 040 steps) is too short for S = 720.
+horizons:                # stage-1 TimeBase settings per horizon S (official TimeBase scripts)
+  96: {period: 24, basis_num: 6, batch_size: 64, lr: 0.1, orth_weight: 0.16}
+  192: {period: 24, basis_num: 6, batch_size: 256, lr: 0.4, orth_weight: 0.16}
+  336: {period: 24, basis_num: 6, batch_size: 256, lr: 0.4, orth_weight: 0.08}

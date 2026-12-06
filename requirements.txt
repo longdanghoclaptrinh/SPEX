@@ -1,0 +1,6 @@
+# Versions used for the reported results (Python 3.13). For a GPU build of torch see https://pytorch.org.
+torch==2.6.0
+numpy==2.1.2
+pandas==2.3.3
+scikit-learn==1.7.2
+PyYAML==6.0.2

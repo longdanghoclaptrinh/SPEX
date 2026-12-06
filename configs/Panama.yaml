@@ -1,0 +1,13 @@
+# Panama: 13 variables, hourly national load + weather.
+dataset: Panama
+data_path: data/panama.csv
+seq_len: 720
+long_cycle: 168          # one week of hourly steps; day x week block uses K = long_cycle / period segments
+individual: false        # per-variable basis/forecast maps (TimeBase)
+p1: 0.2                 # DropEdge probability in CrossV (chosen on validation)
+p2: 0.1                 # DropNeuron probability in CrossV (chosen on validation)
+horizons:                # stage-1 TimeBase settings per horizon S (official TimeBase scripts)
+  96: {period: 24, basis_num: 6, batch_size: 64, lr: 0.1, orth_weight: 0.16}
+  192: {period: 24, basis_num: 6, batch_size: 256, lr: 0.4, orth_weight: 0.16}
+  336: {period: 24, basis_num: 6, batch_size: 256, lr: 0.4, orth_weight: 0.08}
+  720: {period: 24, basis_num: 6, batch_size: 64, lr: 0.05, orth_weight: 0.12}

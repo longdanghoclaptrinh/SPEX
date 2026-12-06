@@ -1,0 +1,13 @@
+# Electricity: 321 customers, hourly consumption.
+dataset: Electricity
+data_path: data/electricity.csv.gz
+seq_len: 720
+long_cycle: 168          # one week of hourly steps; day x week block uses K = long_cycle / period segments
+individual: false        # per-variable basis/forecast maps (TimeBase)
+p1: 0.5                 # DropEdge probability in CrossV (chosen on validation)
+p2: 0.1                 # DropNeuron probability in CrossV (chosen on validation)
+horizons:                # stage-1 TimeBase settings per horizon S (official TimeBase scripts)
+  96: {period: 24, basis_num: 6, batch_size: 128, lr: 0.02, orth_weight: 0.04}
+  192: {period: 24, basis_num: 6, batch_size: 128, lr: 0.02, orth_weight: 0.04}
+  336: {period: 24, basis_num: 6, batch_size: 128, lr: 0.02, orth_weight: 0.04}
+  720: {period: 24, basis_num: 6, batch_size: 128, lr: 0.08, orth_weight: 0.08}

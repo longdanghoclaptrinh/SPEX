@@ -1,0 +1,13 @@
+# Weather: 21 meteorological variables, 10-minute.
+dataset: Weather
+data_path: data/weather.csv
+seq_len: 720
+long_cycle: 144          # one day of 10-minute steps; day x week block uses K = long_cycle / period segments
+individual: true        # per-variable basis/forecast maps (TimeBase)
+p1: 0.1                 # DropEdge probability in CrossV (chosen on validation)
+p2: 0.1                 # DropNeuron probability in CrossV (chosen on validation)
+horizons:                # stage-1 TimeBase settings per horizon S (official TimeBase scripts)
+  96: {period: 4, basis_num: 6, batch_size: 512, lr: 0.02, orth_weight: 0.04}
+  192: {period: 4, basis_num: 6, batch_size: 512, lr: 0.02, orth_weight: 0.04}
+  336: {period: 4, basis_num: 6, batch_size: 512, lr: 0.05, orth_weight: 0.08}
+  720: {period: 4, basis_num: 6, batch_size: 512, lr: 0.05, orth_weight: 0.04}

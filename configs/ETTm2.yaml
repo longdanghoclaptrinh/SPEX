@@ -1,0 +1,13 @@
+# ETTm2: 7 variables, 15-minute (electricity transformer temperature).
+dataset: ETTm2
+data_path: data/ETTm2.csv
+seq_len: 720
+long_cycle: 96          # one day of 15-minute steps; day x week block uses K = long_cycle / period segments
+individual: false        # per-variable basis/forecast maps (TimeBase)
+p1: 0.6                 # DropEdge probability in CrossV (chosen on validation)
+p2: 0.5                 # DropNeuron probability in CrossV (chosen on validation)
+horizons:                # stage-1 TimeBase settings per horizon S (official TimeBase scripts)
+  96: {period: 4, basis_num: 20, batch_size: 64, lr: 0.01, orth_weight: 0.04}
+  192: {period: 4, basis_num: 20, batch_size: 64, lr: 0.01, orth_weight: 0.04}
+  336: {period: 4, basis_num: 20, batch_size: 64, lr: 0.01, orth_weight: 0.04}
+  720: {period: 6, basis_num: 20, batch_size: 64, lr: 0.01, orth_weight: 0.04}
