@@ -183,16 +183,17 @@ Models marked † use the numbers reported in Table 10 of the TimeBase paper (Hu
 
 | Rank | Model | MSE | Latency (ms) |
 |---:|---|---:|---:|
-| 1 | TQNet | 0.2989 | – |
-| 2 | CycleNet/MLP | 0.3144 | – |
-| 3 | iTransformer | 0.3217 | – |
-| 4 | **SPEX** | **0.3251** | 0.31 |
-| 5 | CycleNet/Linear | 0.3356 | – |
-| 6 | FITS | 0.3378 | – |
-| 7 | SparseTSF | 0.3431 | – |
-| 8 | TimeBase | 0.3654 | – |
-
-HanoiLoad: GTR, PatchTST and TimeMixer runs are incomplete and are not listed; latency of the baselines was not measured on this dataset.
+| 1 | TQNet | 0.2989 | 3.19 |
+| 2 | TimeMixer | 0.3035 | 43.82 |
+| 3 | GTR | 0.3038 | 2.40 |
+| 4 | PatchTST | 0.3095 | 52.61 |
+| 5 | CycleNet/MLP | 0.3144 | 0.76 |
+| 6 | iTransformer | 0.3217 | 7.03 |
+| 7 | **SPEX** | **0.3251** | 0.36 |
+| 8 | CycleNet/Linear | 0.3356 | 0.62 |
+| 9 | FITS | 0.3378 | 0.67 |
+| 10 | SparseTSF | 0.3431 | 0.19 |
+| 11 | TimeBase | 0.3654 | 0.11 |
 
 ### VNLoad (C = 11)
 

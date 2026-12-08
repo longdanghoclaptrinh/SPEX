@@ -15,7 +15,7 @@ Results (input length 720, horizons 96–720, 3 seeds, 10 datasets):
 - **Lower MSE than its TimeBase backbone on all 10 datasets**: −11.0% on HanoiLoad, −7.4% on Panama, −6.6% on
   Electricity.
 - **Best average MSE among 11–15 compared models on ETTm1, Weather and Panama**. On ETTh2, Traffic and HanoiLoad,
-  stronger baselines (FITS, PatchTST, TQNet) remain more accurate.
+  stronger baselines (FITS, PatchTST, TQNet, TimeMixer, GTR) remain more accurate.
 - **Fast on CPU**: 2.71 ms per sample on one CPU thread on Electricity (321 variables), the 3rd fastest of 15 models
   there. SPEX has 191K parameters and 39.5M MACs.
 
@@ -119,13 +119,13 @@ Values are the average MSE over horizons on z-scored data, taken as the mean ove
 | Electricity | 321 | **0.1576** | 0.1688 | −6.6% | CycleNet/MLP 0.1572 | 3 / 15 |
 | Traffic | 862 | **0.4132** | 0.4184 | −1.2% | PatchTST† 0.3940 | 7 / 15 |
 | Panama | 13 | **0.4116** | 0.4445 | −7.4% | TQNet 0.4183 | **1 / 11** |
-| HanoiLoad | 10 | **0.3251** | 0.3654 | −11.0% | TQNet 0.2989 | 4 / 8 |
+| HanoiLoad | 10 | **0.3251** | 0.3654 | −11.0% | TQNet 0.2989 | 7 / 11 |
 | VNLoad | 11 | **0.6362** | 0.6537 | −2.7% | FITS 0.6330 | 3 / 11 |
 
 How the baselines were obtained:
 
 - **Trained by us** with official hyperparameters and the same seeds: TimeBase, CycleNet (Linear and MLP), TQNet and
-  GTR on every dataset (GTR is not listed on HanoiLoad, where its runs are incomplete). On Panama, HanoiLoad and VNLoad, every model was trained by us.
+  GTR on every dataset. On Panama, HanoiLoad and VNLoad, every model was trained by us.
 - **Reported numbers (†)** come from Table 10 of the TimeBase paper, under the same $L = 720$ protocol. These cover
   SparseTSF, FITS, PatchTST, iTransformer, TimeMixer, TimesNet, FEDformer, Autoformer and Informer on ETT, Weather,
   Electricity and Traffic.
@@ -144,7 +144,7 @@ This table compares the average MSE of SPEX trained with and without the block, 
 | change | +0.3% | +0.6% | −0.0% | −0.3% | +0.2% | **−1.6%** | +0.1% | **−1.9%** | **−1.3%** | +0.3% |
 
 The block helps on hourly load data with a weekly cycle: Electricity, Panama and HanoiLoad. On the other datasets the
-results are about the same. It adds only a few hundred parameters, but makes inference about 1.3–1.8× slower.
+results are about the same. It adds only a few hundred parameters, but makes inference about 1.1–1.7× slower.
 
 ### Accuracy versus speed
 
